@@ -42,7 +42,7 @@ fun IU(miViewModel: MyViewModel) {
     // para que sea mas facil la etiqueta del log
     // val TAG_LOG = "miDebug"
 
-    val cuentaRegresiva by miViewModel.cuentaRegresivaLiveData.observeAsState(miViewModel.getCuertaRegresiva())
+    val cuentaRegresiva by miViewModel.cuentaRegresivaLiveData.observeAsState(miViewModel.cuentaRegresivaLiveData())
 
     // botones en horizontal
     Column(
