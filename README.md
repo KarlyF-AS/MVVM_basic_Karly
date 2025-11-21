@@ -15,3 +15,7 @@ ejercicio 3: Añade a los estados auxiliares (sin cambiar el enum) una función 
 En la función estadosAuxiliares(msg: String = ""):
 
     El logcat (mensaje (corutina))debe usar lo que devuelve las funciones de los estados para imprimir el mensaje (msg)
+
+
+## Justificación y explicación de lo realizado de una manera resumida y técnica, planteando pros y contras
+Para este examen 

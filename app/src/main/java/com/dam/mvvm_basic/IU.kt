@@ -42,7 +42,7 @@ fun IU(miViewModel: MyViewModel) {
     // para que sea mas facil la etiqueta del log
     // val TAG_LOG = "miDebug"
 
-    val cuentaRegresiva by miViewModel.cuentaRegresivaLiveData.observeAsState(miViewModel.cuentaRegresivaLiveData())
+    val cuentaRegresiva by miViewModel.cuentaRegresivaLiveData.observeAsState(miViewModel.getCuentaRegresiva())
 
     // botones en horizontal
     Column(
@@ -81,10 +81,11 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     val TAG_LOG = "miDebug"
 
     // variable para el estado del boton
-    var _activo by remember { mutableStateOf(miViewModel.estadoActual.value.boton_activo) }
+    var _activo by remember { mutableStateOf (miViewModel.estadoLiveData.value.boton_activo) }
 
-    miViewModel.estadoActual.observe(LocalLifecycleOwner.current){
-        _activo = miViewModel.estadoActual.value.boton_activo
+
+    miViewModel.estadoLiveData.observe(LocalLifecycleOwner.current){
+        _activo = miViewModel.estadoLiveData.value.boton_activo
     }
 
     // separador entre botones
@@ -105,18 +106,19 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
 }
+//creamos el "panel" donde se mostrará el conteo
 @Composable
-fun ShowCuentaRegresiva(cuenta: String){
+fun ShowCuentaRegresiva(contador: String){
     Column(verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .padding(top = 50.dp, start = 15.dp)
     )
     {
-        Text(text = "Cuenta Regresiva: $cuenta",
+        Text(text = "Cuenta Regresiva: $contador",
             fontSize = 30.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = Color.Magenta)
+            fontWeight = FontWeight.Black,
+            color = Color.Black)
     }
 }
 
@@ -127,15 +129,13 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
     val TAG_LOG = "miDebug"
 
     // variable para el estado del boton
-    var _activo = miViewModel.estadoActual.collectAsState().value.start_activo
-
+    var _activo by remember { mutableStateOf(miViewModel.estadoLiveData.value.start_activo) }
     // variable para el color del boton usado en el LaunchedEffect
     var _color by remember { mutableStateOf(enum_color.color) }
 
     // cremos el efecto de parpadear con Launchedffect
     // mientras el estado es INICIO el boton start parpadea
     // si cambia _activo, el LaunchedEffect se inicia o se para
-    // https://developer.android.com/develop/ui/compose/side-effects?hl=es-419#launchedeffect
 
     LaunchedEffect(_activo) {
         Log.d(TAG_LOG, "LaunchedEffect - Estado: ${_activo}")
@@ -155,7 +155,7 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         // colors =  ButtonDefaults.buttonColors(enum_color.color),
         colors = ButtonDefaults.buttonColors(_color),
         onClick = {
-            Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoActual.value.name}")
+            Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoLiveData.value.name}")
             miViewModel.crearRandom()
         },
         modifier = Modifier

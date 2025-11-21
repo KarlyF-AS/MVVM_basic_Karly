@@ -1,6 +1,7 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -13,14 +14,16 @@ class MyViewModel(): ViewModel() {
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
-    private var _cuentaRegresivaLiveData = MutableStateFlow<String>()
+
+    private var _cuentaRegresivaLiveData = MutableLiveData<String>()
+
     val cuentaRegresivaLiveData : LiveData<String> get() = _cuentaRegresivaLiveData
     var estadosAuxiliares = EstadosAuxiliares.AUX1.txt
 
     // estados del juego
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
-    val estadoLiveData = MutableLiveData<Estados> MutableLiveData(Estados.INICIO)
+    val estadoLiveData: MutableLiveData<Estados> = MutableLiveData(Estados.INICIO)
 
     init {
         _cuentaRegresivaLiveData.value = Datos.contador
@@ -28,7 +31,7 @@ class MyViewModel(): ViewModel() {
 
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
-    var _numbers = MutableStateFlow(0)
+    var _numbers = mutableStateOf(0)
 
     // inicializamos variables cuando instanciamos
     init {
@@ -84,18 +87,22 @@ class MyViewModel(): ViewModel() {
 
     /**
      * Corutina que lanza estados auxiliares
+     * se pasa el numero del aux a cada estado
      */
-    fun estadosAuxiliares(msg: String = "") {
+    fun estadosAuxiliares() {
         viewModelScope.launch {
+            //estados auxiliares
             estadosAuxiliares = EstadosAuxiliares.AUX1.txt
             setCuentaRegresiva(estadosAuxiliares)
-            // hacemos un cambio a tres estados auxiliares
+            //agg mas estados
             Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
+
             estadosAuxiliares = EstadosAuxiliares.AUX2.txt
             setCuentaRegresiva(estadosAuxiliares)
             Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
+
             estadosAuxiliares = EstadosAuxiliares.AUX3.txt
             setCuentaRegresiva(estadosAuxiliares)
             Log.d(TAG_LOG, estadosAuxiliares)
