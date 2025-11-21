@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
  */
 object Datos {
     var numero = 0
+    var contador = " "
 }
 
 /**
@@ -45,4 +46,10 @@ enum class EstadosAuxiliares(val txt: String) {
     AUX1(txt = "aux1"),
     AUX2(txt = "aux2"),
     AUX3(txt = "aux3"),
+
+    AUX4(txt = "aux4"),
+
+    AUX5(txt = "aux5"),
+
+    AUX6(txt = " "),
 }
