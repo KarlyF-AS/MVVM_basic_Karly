@@ -1,6 +1,8 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
@@ -11,11 +13,18 @@ class MyViewModel(): ViewModel() {
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
+    private var _cuentaRegresivaLiveData = MutableStateFlow<String>()
+    val cuentaRegresivaLiveData : LiveData<String> get() = _cuentaRegresivaLiveData
+    var estadosAuxiliares = EstadosAuxiliares.AUX1.txt
 
     // estados del juego
     // usamos LiveData para que la IU se actualice
     // patron de diseño observer
-    val estadoActual = MutableStateFlow(Estados.INICIO)
+    val estadoLiveData = MutableLiveData<Estados> MutableLiveData(Estados.INICIO)
+
+    init {
+        _cuentaRegresivaLiveData.value = Datos.contador
+    }
 
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
@@ -24,7 +33,7 @@ class MyViewModel(): ViewModel() {
     // inicializamos variables cuando instanciamos
     init {
         // estado inicial
-        Log.d(TAG_LOG, "Inicializamos ViewModel - Estado: ${estadoActual.value}")
+        Log.d(TAG_LOG, "Inicializamos ViewModel - Estado: ${estadoLiveData.value}")
     }
 
     /**
@@ -32,17 +41,17 @@ class MyViewModel(): ViewModel() {
      */
     fun crearRandom() {
         // cambiamos estado, por lo tanto la IU se actualiza
-        estadoActual.value = Estados.GENERANDO
+        estadoLiveData.value = Estados.GENERANDO
         _numbers.value = (0..3).random()
-        Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoActual.value}")
+        Log.d(TAG_LOG, "creamos random ${_numbers.value} - Estado: ${estadoLiveData.value}")
         actualizarNumero(_numbers.value)
     }
 
     fun actualizarNumero(numero: Int) {
-        Log.d(TAG_LOG, "actualizamos numero en Datos - Estado: ${estadoActual.value}")
+        Log.d(TAG_LOG, "actualizamos numero en Datos - Estado: ${estadoLiveData.value}")
         Datos.numero = numero
         // cambiamos estado, por lo tanto la IU se actualiza
-        estadoActual.value = Estados.ADIVINANDO
+        estadoLiveData.value = Estados.ADIVINANDO
     }
 
     /**
@@ -51,21 +60,25 @@ class MyViewModel(): ViewModel() {
      * @return Boolean si coincide TRUE, si no FALSE
      */
     fun comprobar(ordinal: Int): Boolean {
-        Log.d(TAG_LOG, "comprobamos - Estado: ${estadoActual.value}")
-        return if (ordinal == Datos.numero) {
+        if (ordinal == Datos.numero) {
+            estadosAuxiliares = EstadosAuxiliares.AUX6.txt
             Log.d(TAG_LOG, "es correcto")
-            estadoActual.value = Estados.INICIO
-            Log.d(TAG_LOG, "GANAMOS - Estado: ${estadoActual.value}")
-            //lanzamos estados auxiliares en paralelo
-            estadosAuxiliares("Ganador")
-            true
-        } else {
+            estadoLiveData.value = Estados.INICIO
+            return  true
+        }
+
+        else {
+            estadosAuxiliares = EstadosAuxiliares.AUX6.txt
             Log.d(TAG_LOG, "no es correcto")
-            estadoActual.value = Estados.ADIVINANDO
-            Log.d(TAG_LOG, "otro intento - Estado: ${estadoActual.value}")
-            //lanzamos estados auxiliares en paralelo
-            estadosAuxiliares("Fallo")
-            false
+            estadoLiveData.value = Estados.ADIVINANDO
+            return  false
+        }
+    }
+    fun comprobarCuenta(cuentaRegresiva: String) {
+        if(cuentaRegresiva == "1"){
+            estadosAuxiliares = EstadosAuxiliares.AUX6.txt
+            Log.d(TAG_LOG, "cuenta regresiva incorrecta")
+            estadoLiveData.value = Estados.INICIO
         }
     }
 
