@@ -92,7 +92,7 @@ class MyViewModel(): ViewModel() {
             // hacemos un cambio a tres estados auxiliares
             Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
-            setCuentaRegresiva = EstadosAuxiliares.AUX2.txt
+            estadosAuxiliares = EstadosAuxiliares.AUX2.txt
             setCuentaRegresiva(estadosAuxiliares)
             Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
