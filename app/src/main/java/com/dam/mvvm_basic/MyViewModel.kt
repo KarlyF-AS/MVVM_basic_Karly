@@ -89,20 +89,34 @@ class MyViewModel(): ViewModel() {
         viewModelScope.launch {
             estadosAuxiliares = EstadosAuxiliares.AUX1.txt
             setCuentaRegresiva(estadosAuxiliares)
-            // inicializamos estado auxiliar
-            // los recorremos
-            var estadoAux = EstadosAuxiliares.AUX1
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            // hacemos un cambio a tres estados auxiliares
+            Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
-            estadoAux = EstadosAuxiliares.AUX2
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            setCuentaRegresiva = EstadosAuxiliares.AUX2.txt
+            setCuentaRegresiva(estadosAuxiliares)
+            Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
-            estadoAux = EstadosAuxiliares.AUX3
-            Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            estadosAuxiliares = EstadosAuxiliares.AUX3.txt
+            setCuentaRegresiva(estadosAuxiliares)
+            Log.d(TAG_LOG, estadosAuxiliares)
+            delay(1500)
+            estadosAuxiliares = EstadosAuxiliares.AUX4.txt
+            setCuentaRegresiva(estadosAuxiliares)
+            Log.d(TAG_LOG, estadosAuxiliares)
+            delay(1500)
+            estadosAuxiliares = EstadosAuxiliares.AUX5.txt
+            comprobarCuenta(estadosAuxiliares)
+            setCuentaRegresiva(estadosAuxiliares)
+            Log.d(TAG_LOG, estadosAuxiliares)
             delay(1500)
         }
+    }
+    fun setCuentaRegresiva(cuentaAuxiliar: String){
+        Datos.contador = cuentaAuxiliar
+        _cuentaRegresivaLiveData.value = Datos.contador
+    }
+
+    fun getCuentaRegresiva(): String {
+        return Datos.contador
     }
 }
