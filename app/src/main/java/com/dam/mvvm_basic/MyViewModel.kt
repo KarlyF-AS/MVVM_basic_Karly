@@ -87,6 +87,8 @@ class MyViewModel(): ViewModel() {
      */
     fun estadosAuxiliares(msg: String = "") {
         viewModelScope.launch {
+            estadosAuxiliares = EstadosAuxiliares.AUX1.txt
+            setCuentaRegresiva(estadosAuxiliares)
             // inicializamos estado auxiliar
             // los recorremos
             var estadoAux = EstadosAuxiliares.AUX1
