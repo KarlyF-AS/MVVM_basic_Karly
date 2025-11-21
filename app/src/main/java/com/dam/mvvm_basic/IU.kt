@@ -18,12 +18,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+//import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
  * Interfaz de usuario
@@ -34,6 +41,8 @@ import androidx.compose.runtime.collectAsState
 fun IU(miViewModel: MyViewModel) {
     // para que sea mas facil la etiqueta del log
     // val TAG_LOG = "miDebug"
+
+    val cuentaRegresiva by miViewModel.cuentaRegresivaLiveData.observeAsState(miViewModel.getCuertaRegresiva())
 
     // botones en horizontal
     Column(
@@ -56,6 +65,9 @@ fun IU(miViewModel: MyViewModel) {
                 // creo un boton amarillo
                 Boton(miViewModel, Colores.CLASE_AMARILLO)
             }
+            Row {
+                ShowCuentaRegresiva(cuentaRegresiva)
+            }
         }
         // creao boton Start
         Boton_Start(miViewModel, Colores.CLASE_START)
@@ -69,8 +81,11 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     val TAG_LOG = "miDebug"
 
     // variable para el estado del boton
-    var _activo = miViewModel.estadoActual.collectAsState().value.boton_activo
+    var _activo by remember { mutableStateOf(miViewModel.estadoActual.value.boton_activo) }
 
+    miViewModel.estadoActual.observe(LocalLifecycleOwner.current){
+        _activo = miViewModel.estadoActual.value.boton_activo
+    }
 
     // separador entre botones
     Spacer(modifier = Modifier.size(10.dp))
@@ -88,6 +103,20 @@ fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     ) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
+    }
+}
+@Composable
+fun ShowCuentaRegresiva(cuenta: String){
+    Column(verticalArrangement = Arrangement.Bottom,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .padding(top = 50.dp, start = 15.dp)
+    )
+    {
+        Text(text = "Cuenta Regresiva: $cuenta",
+            fontSize = 30.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.Magenta)
     }
 }
 
@@ -135,4 +164,9 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
+}
+@Preview(showBackground = true)
+@Composable
+fun IUPreview(){
+    IU(MyViewModel())
 }
